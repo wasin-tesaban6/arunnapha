@@ -1,5 +1,6 @@
 import { db } from '@/lib/db';
 import { requireAdmin } from '@/lib/auth';
+import { record } from '@/lib/audit';
 import { getSettings } from '@/lib/data';
 import { ok, fail, body, refresh, str, img, imgs } from '@/lib/api';
 import { TEXT_FIELDS } from '@/lib/texts';
@@ -11,8 +12,19 @@ export async function GET() {
   return ok({ ok: true, settings: await getSettings() });
 }
 
+// แตกข้อมูลซ้อนเป็นช่องย่อย เพื่อให้เห็นว่าแก้ช่องไหน (texts.xxx, features.1.title …)
+function flat(o, pre = '', out = {}) {
+  for (const [k, v] of Object.entries(o || {})) {
+    const key = pre ? `${pre}.${k}` : k;
+    if (v && typeof v === 'object' && !(Array.isArray(v) && v.every((x) => typeof x !== 'object'))) flat(v, key, out);
+    else out[key] = v;
+  }
+  return out;
+}
+
 export async function POST(req) {
-  if (!(await requireAdmin())) return fail('ไม่มีสิทธิ์', 401);
+  const admin = await requireAdmin();
+  if (!admin) return fail('ไม่มีสิทธิ์', 401);
   const b = await body(req);
   const cur = await getSettings();
   const s = {
@@ -46,6 +58,7 @@ export async function POST(req) {
     issueCategories: Array.isArray(b.issueCategories) ? b.issueCategories.map((x) => str(x, 60)).filter(Boolean).slice(0, 30) : cur.issueCategories,
   };
   await db.setDoc('settings', s);
+  await record({ session: admin, act: 'settings', col: 'settings', title: 'ตั้งค่าเว็บไซต์', before: flat(cur), after: flat(await getSettings()) });
   refresh();
   return ok({ ok: true, settings: s });
 }

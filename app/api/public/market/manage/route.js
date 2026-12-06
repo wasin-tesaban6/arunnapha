@@ -1,3 +1,4 @@
+import { record } from '@/lib/audit';
 import { db } from '@/lib/db';
 import { ok, fail, body, refresh, rateLimit } from '@/lib/api';
 import { MARKET_STATUS } from '@/lib/constants';
@@ -15,6 +16,8 @@ export async function POST(req) {
   else if (action === 'renew') { if (x.status !== 'approved') return fail('ต่ออายุได้เฉพาะประกาศที่กำลังขาย'); await db.put('market', { ...x, expiresAt: Date.now() + 30 * 864e5, updatedAt: Date.now() }); }
   else if (action === 'delete') await db.del('market', x.id);
   else return fail('คำสั่งไม่ถูกต้อง');
+  await record({ actor: { k: '', type: 'public', name: 'ผู้เข้าชมทั่วไป' }, act: action === 'delete' ? 'delete' : 'update', col: 'market', rid: x.id, title: x.title,
+    meta: { form: { sold: 'ผู้ขายแจ้งขายแล้ว', renew: 'ผู้ขายต่ออายุประกาศ', delete: 'ผู้ขายลบประกาศ' }[action] } });
   refresh();
   return ok();
 }

@@ -1,3 +1,4 @@
+import { record } from '@/lib/audit';
 import { db } from '@/lib/db';
 import { normalizeCode } from '@/lib/codes';
 import { ok, fail, body, refresh, rateLimit } from '@/lib/api';
@@ -12,6 +13,6 @@ export async function POST(req) {
   if (c.length < 8) return fail('รหัสไม่ถูกต้อง', 404);
   const x = (await db.list('volunteer')).find((v) => v.manageCode && v.manageCode === c);
   if (!x) return fail('ไม่พบรหัสนี้', 404);
-  if (action === 'delete') { await db.del('volunteer', x.id); refresh(); return ok(); }
+  if (action === 'delete') { await db.del('volunteer', x.id); await record({ actor: { k: '', type: 'public', name: 'ผู้เข้าชมทั่วไป' }, act: 'delete', col: 'volunteer', rid: x.id, title: x.title, before: x, after: null, meta: { form: 'ลบด้วยรหัสจัดการ' } }); refresh(); return ok(); }
   return ok({ ok: true, item: { title: x.title, status: x.status || 'approved', statusLabel: LABEL[x.status || 'approved'], adminNote: x.adminNote || '' } });
 }

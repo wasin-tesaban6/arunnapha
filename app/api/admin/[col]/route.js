@@ -3,6 +3,9 @@ import { requireAdmin, hashPassword } from '@/lib/auth';
 import { clean } from '@/lib/schema';
 import { ok, fail, body, refresh, str } from '@/lib/api';
 import { ISSUE_STATUS } from '@/lib/constants';
+import { record } from '@/lib/audit';
+
+const titleOf = (x) => (x && (x.title || x.name || x.text || x.username)) || '';
 
 export const dynamic = 'force-dynamic';
 const ALLOWED = ['members', 'events', 'questions', 'issues', 'market', 'volunteer', 'opportunities'];
@@ -37,6 +40,7 @@ export async function POST(req, { params }) {
     if (b.internalNote !== undefined) item.internalNote = str(b.internalNote, 1000);
     if (b.assignee !== undefined) item.assignee = str(b.assignee, 120);
     await db.put(col, item);
+    await record({ session: admin, act: 'update', col, rid: item.id, title: titleOf(item), before: prev, after: item });
     refresh();
     return ok({ ok: true, item });
   }
@@ -58,18 +62,22 @@ export async function POST(req, { params }) {
   }
   if (col === 'questions' && b.answer && !b.answeredBy) item.answeredBy = 'สภานักเรียน';
   await db.put(col, item);
+  await record({ session: admin, act: col === 'questions' && b.answer && b.answer !== prev?.answer ? 'answer' : prev ? 'update' : 'create', col, rid: item.id, title: titleOf(item), before: prev, after: item });
   refresh();
   const { passwordHash, ...safe } = item;
   return ok({ ok: true, item: safe });
 }
 
 export async function DELETE(req, { params }) {
-  if (!(await requireAdmin())) return fail('ไม่มีสิทธิ์', 401);
+  const admin = await requireAdmin();
+  if (!admin) return fail('ไม่มีสิทธิ์', 401);
   const { col } = await params;
   if (!ALLOWED.includes(col)) return fail('not found', 404);
   const id = new URL(req.url).searchParams.get('id');
   if (!id) return fail('ไม่มี id');
+  const prev = await db.get(col, id);
   await db.del(col, id);
+  if (prev) await record({ session: admin, act: 'delete', col, rid: id, title: titleOf(prev), before: prev, after: null });
   if (col === 'events') {
     for (const q of await db.list('questions')) if (q.eventId === id) await db.del('questions', q.id);
   }

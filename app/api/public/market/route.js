@@ -1,3 +1,4 @@
+import { record } from '@/lib/audit';
 import { db } from '@/lib/db';
 import { clean } from '@/lib/schema';
 import { ok, fail, body, refresh, str, rateLimit } from '@/lib/api';
@@ -18,6 +19,7 @@ export async function POST(req) {
   while (used.has(mc)) mc = makeCode('market');
   item.manageCode = mc;
   await db.put('market', item);
+  await record({ actor: { k: '', type: 'public', name: 'ผู้เข้าชมทั่วไป' }, act: 'submit', col: 'market', rid: item.id, title: item.title, after: item, meta: { form: 'ฝากขายสินค้า' } });
   refresh();
   return ok({ ok: true, id: item.id, manageCode: item.manageCode });
 }

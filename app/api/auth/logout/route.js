@@ -1,3 +1,10 @@
-import { clearSession } from '@/lib/auth';
+import { clearSession, getSession } from '@/lib/auth';
 import { ok } from '@/lib/api';
-export async function POST() { await clearSession(); return ok(); }
+import { record } from '@/lib/audit';
+
+export async function POST() {
+  const s = await getSession();
+  if (s) await record({ session: s, act: 'logout' });
+  await clearSession();
+  return ok();
+}

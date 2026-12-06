@@ -1,3 +1,4 @@
+import { record } from '@/lib/audit';
 import { db } from '@/lib/db';
 import { clean } from '@/lib/schema';
 import { makeCode } from '@/lib/codes';
@@ -22,6 +23,7 @@ export async function POST(req) {
   item.manageCode = code;
   item.source = 'public';
   await db.put('volunteer', item);
+  await record({ actor: { k: '', type: 'public', name: 'ผู้เข้าชมทั่วไป' }, act: 'submit', col: 'volunteer', rid: item.id, title: item.title, after: item, meta: { form: 'ส่งจิตอาสาวิชาการ' } });
   refresh();
   return ok({ ok: true, code, status: item.status });
 }

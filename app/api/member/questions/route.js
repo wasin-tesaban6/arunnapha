@@ -1,3 +1,4 @@
+import { record } from '@/lib/audit';
 import { db } from '@/lib/db';
 import { requireMember } from '@/lib/auth';
 import { ok, fail, body, refresh, str } from '@/lib/api';
@@ -22,11 +23,13 @@ export async function POST(req) {
   const q = b.id && (await db.get('questions', b.id));
   if (!q) return fail('ไม่พบคำถาม', 404);
   const answer = str(b.answer, 2000);
-  await db.put('questions', {
+  const next = {
     ...q, answer,
     answeredBy: answer ? `${s.member.name}${s.member.position ? ` (${s.member.position})` : ''}` : '',
     answeredAt: answer ? Date.now() : null,
-  });
+  };
+  await db.put('questions', next);
+  await record({ session: s, act: 'answer', col: 'questions', rid: q.id, title: q.text, before: q, after: next });
   refresh();
   return ok();
 }

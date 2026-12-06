@@ -1,3 +1,4 @@
+import { record } from '@/lib/audit';
 import { db } from '@/lib/db';
 import { requireMember, hashPassword, verifyPassword, setSession } from '@/lib/auth';
 import { publicMember } from '@/lib/data';
@@ -32,6 +33,7 @@ export async function POST(req) {
   }
   m.updatedAt = Date.now();
   await db.put('members', m);
+  await record({ session: s, act: b.newPassword ? 'password' : 'profile', col: 'members', rid: m.id, title: m.name, before: s.member, after: m });
   if (b.newPassword) await setSession({ role: 'member', id: m.id, name: m.name, pv: m.passwordHash.slice(0, 8) });
   refresh();
   return ok({ ok: true, member: publicMember(m) });

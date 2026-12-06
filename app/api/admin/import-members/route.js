@@ -1,3 +1,4 @@
+import { record } from '@/lib/audit';
 import crypto from 'crypto';
 import { db } from '@/lib/db';
 import { requireAdmin, hashPassword } from '@/lib/auth';
@@ -16,7 +17,8 @@ const genPassword = () => Array.from(crypto.randomBytes(8), (b) => ABC[b % ABC.l
 // - ไม่ตรง → สร้างสมาชิกใหม่
 // - มีชื่อผู้ใช้แต่ไม่ใส่รหัสผ่าน (สมาชิกใหม่) → สุ่มรหัสผ่านให้ (ถ้าเปิด autoPassword)
 export async function POST(req) {
-  if (!(await requireAdmin())) return fail('ไม่มีสิทธิ์', 401);
+  const admin = await requireAdmin();
+  if (!admin) return fail('ไม่มีสิทธิ์', 401);
   const b = await body(req);
   const rows = Array.isArray(b.rows) ? b.rows.slice(0, 100) : [];
   if (!rows.length) return fail('ไม่มีข้อมูล');
@@ -59,6 +61,9 @@ export async function POST(req) {
       results.push({ index: i, status: 'error', name: str(r.name, 120), username: uname, error: e.message });
     }
   }
+  const cnt = (k) => results.filter((x) => x.status === k).length;
+  await record({ session: admin, act: 'import', col: 'members', title: `นำเข้า ${results.length} แถว: เพิ่มใหม่ ${cnt('created')} · อัปเดต ${cnt('updated')} · ผิดพลาด ${cnt('error')}`,
+    meta: { rows: results.map((x) => `${x.status}: ${x.name || '-'}${x.username ? ` (${x.username})` : ''}`).slice(0, 200) } });
   refresh();
   return ok({ ok: true, results });
 }
