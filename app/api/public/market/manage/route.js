@@ -1,3 +1,4 @@
+import { closedFail } from '@/lib/maintenance';
 import { record } from '@/lib/audit';
 import { db } from '@/lib/db';
 import { ok, fail, body, refresh, rateLimit } from '@/lib/api';
@@ -6,6 +7,8 @@ import { normalizeCode } from '@/lib/codes';
 
 // ผู้ขายจัดการประกาศเองด้วย "รหัสจัดการประกาศ"
 export async function POST(req) {
+  const closed = await closedFail();
+  if (closed) return closed;
   if (!(await rateLimit(req, 'manage', 20, 600))) return fail('ลองใหม่อีกครั้งภายหลัง', 429);
   const { id, code, action } = await body(req);
   const all = await db.list('market');

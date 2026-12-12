@@ -1,3 +1,4 @@
+import { closedFail } from '@/lib/maintenance';
 import { record } from '@/lib/audit';
 import { db } from '@/lib/db';
 import { clean } from '@/lib/schema';
@@ -6,6 +7,8 @@ import { ok, fail, body, refresh, str, rateLimit } from '@/lib/api';
 import { makeCode } from '@/lib/codes';
 
 export async function POST(req) {
+  const closed = await closedFail();
+  if (closed) return closed;
   const b = await body(req);
   if (b.website) return ok({ ok: true });
   if (!(await rateLimit(req, 'market', 4, 600))) return fail('ส่งประกาศถี่เกินไป กรุณารอสักครู่', 429);

@@ -3,18 +3,19 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Icon from '../Icon';
 import { api } from '@/lib/client';
 import { Modal, Toaster, toast, useForm, useSubmit, Loading } from '../portal/ui';
+import MaintenanceEditor from '../MaintenanceEditor';
 
 /* ---------- ป้ายกำกับ ---------- */
 const ACTIONS = {
   login: 'เข้าสู่ระบบ', login_fail: 'เข้าสู่ระบบไม่สำเร็จ', logout: 'ออกจากระบบ', open: 'เปิดหน้าจัดการ',
   create: 'เพิ่มข้อมูล', update: 'แก้ไขข้อมูล', delete: 'ลบข้อมูล', upload: 'อัปโหลดไฟล์', settings: 'แก้ไขตั้งค่าเว็บไซต์',
   password: 'เปลี่ยนรหัสผ่าน', import: 'นำเข้าสมาชิก (CSV)', answer: 'ตอบคำถาม', profile: 'แก้ไขโปรไฟล์', submit: 'ส่งฟอร์ม',
-  force_logout: 'บังคับออกจากระบบ', suspend: 'ระงับบัญชี', unsuspend: 'ยกเลิกการระงับบัญชี', export: 'ดาวน์โหลดประวัติ',
+  maintenance: 'ปิด/เปิดเว็บชั่วคราว', force_logout: 'บังคับออกจากระบบ', suspend: 'ระงับบัญชี', unsuspend: 'ยกเลิกการระงับบัญชี', export: 'ดาวน์โหลดประวัติ',
 };
 const ACT_COLOR = {
   login: '#16a34a', open: '#0ea5e9', logout: '#64748b', login_fail: '#dc2626', create: '#1f86e8', update: '#7c3aed', delete: '#dc2626',
   upload: '#0891b2', settings: '#7c3aed', password: '#b45309', import: '#1f86e8', answer: '#0d9488', profile: '#7c3aed', submit: '#ea580c',
-  force_logout: '#b91c1c', suspend: '#b91c1c', unsuspend: '#16a34a', export: '#475569',
+  maintenance: '#b45309', force_logout: '#b91c1c', suspend: '#b91c1c', unsuspend: '#16a34a', export: '#475569',
 };
 const TYPES = { super: 'ซูเปอร์แอดมิน', admin: 'แอดมิน', member: 'สมาชิกพรรค', public: 'ผู้เข้าชมทั่วไป', unknown: 'ไม่ทราบบัญชี' };
 const TYPE_STYLE = {
@@ -442,7 +443,7 @@ function Alerts({ onSeen, onUser }) {
 }
 
 /* ---------- แอปหลัก ---------- */
-const TABS = [['dash', 'ภาพรวม', 'home'], ['logs', 'ประวัติทั้งหมด', 'clock'], ['users', 'ผู้ใช้', 'users'], ['alerts', 'แจ้งเตือน', 'alert'], ['account', 'บัญชีของฉัน', 'settings']];
+const TABS = [['dash', 'ภาพรวม', 'home'], ['logs', 'ประวัติทั้งหมด', 'clock'], ['users', 'ผู้ใช้', 'users'], ['alerts', 'แจ้งเตือน', 'alert'], ['maintenance', 'ปิดเว็บชั่วคราว', 'lock'], ['account', 'บัญชีของฉัน', 'settings']];
 
 export default function SuperApp({ name }) {
   const [tab, setTab] = useState('dash');
@@ -478,6 +479,7 @@ export default function SuperApp({ name }) {
         ) : null}
         {tab === 'users' ? (user ? <UserDetail k={user} onBack={() => setUser(null)} onUser={openUser} /> : <Users onUser={openUser} />) : null}
         {tab === 'alerts' ? <Alerts onSeen={() => setData((d) => (d ? { ...d, unread: 0 } : d))} onUser={openUser} /> : null}
+        {tab === 'maintenance' ? <MaintenanceEditor endpoint="/api/super/maintenance" /> : null}
         {tab === 'account' ? <div className="stack"><div className="top"><h2 style={{ margin: 0 }}>บัญชีของฉัน</h2></div><AccountForm /></div> : null}
       </main>
       <Toaster />

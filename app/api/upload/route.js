@@ -1,4 +1,5 @@
-import { getSession } from '@/lib/auth';
+import { getSession, requireSuper } from '@/lib/auth';
+import { closedFail } from '@/lib/maintenance';
 import { ok, fail, body, rateLimit } from '@/lib/api';
 import { blobConfigured, uploadToBlob } from '@/lib/blob';
 import { record } from '@/lib/audit';
@@ -20,7 +21,9 @@ function sniff(buf) {
 // ถ้ายังไม่ได้เชื่อม Blob หรือ Blob มีปัญหา จะคืน data URL เพื่อเก็บในฐานข้อมูลโดยตรง (เว็บไม่ล่ม)
 export async function POST(req) {
   const b = await body(req);
-  const s = await getSession();
+  // ซูเปอร์แอดมินอัปโหลดรูปข่าวสารหน้าปิดเว็บได้ด้วย
+  const s = (await getSession()) || (await requireSuper());
+  if (!s) { const closed = await closedFail(); if (closed) return closed; }
   const publicFolder = ['issues', 'market', 'docs'].includes(b.folder);
   if (!s && !publicFolder) return fail('กรุณาเข้าสู่ระบบ', 401);
   if (!s && !(await rateLimit(req, 'upload', 20, 600))) return fail('อัปโหลดถี่เกินไป กรุณารอสักครู่', 429);

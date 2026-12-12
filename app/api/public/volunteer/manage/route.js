@@ -1,3 +1,4 @@
+import { closedFail } from '@/lib/maintenance';
 import { record } from '@/lib/audit';
 import { db } from '@/lib/db';
 import { normalizeCode } from '@/lib/codes';
@@ -7,6 +8,8 @@ const LABEL = { pending: 'รออนุมัติจากสภา', approv
 
 // ผู้ส่งตรวจสถานะ / ลบรายการของตัวเองด้วยรหัส CRMS6VL...
 export async function POST(req) {
+  const closed = await closedFail();
+  if (closed) return closed;
   if (!(await rateLimit(req, 'vmanage', 20, 600))) return fail('ลองใหม่อีกครั้งภายหลัง', 429);
   const { code, action } = await body(req);
   const c = normalizeCode(code);
