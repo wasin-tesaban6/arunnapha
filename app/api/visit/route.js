@@ -1,6 +1,7 @@
 import { stats } from '@/lib/db';
 import { ok, fail, rateLimit } from '@/lib/api';
 import { todayISO } from '@/lib/constants';
+import { syncMaintenance } from '@/lib/maintenance';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,6 +14,7 @@ const shape = ([day, month, year]) => ({ day, month, year });
 
 // ดูยอดผู้เข้าชม
 export async function GET() {
+  await syncMaintenance();
   try {
     return ok({ visits: shape(await stats.get(keys())) });
   } catch (e) {
@@ -23,6 +25,7 @@ export async function GET() {
 
 // นับผู้เข้าชม (หน้าเว็บเรียกวันละครั้งต่อเครื่อง)
 export async function POST(req) {
+  await syncMaintenance(); // ถึงเวลาปิด/เปิดเว็บตามกำหนดหรือยัง
   try {
     const k = keys();
     if (!(await rateLimit(req, 'visit', 20, 3600))) return ok({ visits: shape(await stats.get(k)) });

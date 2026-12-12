@@ -656,3 +656,10 @@ html:has(.mt-overlay), html:has(.mt-overlay) body { overflow: hidden; }
 .mt-preview { border-radius: 22px; padding: 22px; background: rgba(7, 31, 76, .55); }
 .mt-status { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-left: 6px solid #16a34a; }
 .mt-status.is-on { border-left-color: #dc2626; background: #fff7f7; }
+.mt-sched { display: grid; gap: 8px; }
+.mt-win { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.mt-win > span:nth-child(2) { flex: 1; min-width: 220px; }
+.mt-win.is-live { border-color: #fecaca; background: #fff7f7; }
+.mt-add { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+.mt-add .f { margin: 0; }
+@media (max-width: 700px) { .mt-add { grid-template-columns: 1fr; } }

@@ -4,6 +4,7 @@ import BackToTop from '@/components/BackToTop';
 import { getSettings } from '@/lib/data';
 import { getMaintenance } from '@/lib/maintenance';
 import MaintenanceNotice from '@/components/MaintenanceNotice';
+import MaintenanceWatcher from '@/components/MaintenanceWatcher';
 
 export default async function SiteLayout({ children }) {
   const [s, m] = await Promise.all([getSettings(), getMaintenance()]);
@@ -13,6 +14,7 @@ export default async function SiteLayout({ children }) {
       <main>{children}</main>
       <Footer s={s} />
       <BackToTop />
+      {m.next ? <MaintenanceWatcher on={m.on} /> : null}
     </>
   );
   if (!m.on) return <div className="lg">{site}</div>;

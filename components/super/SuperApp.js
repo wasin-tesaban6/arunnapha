@@ -17,9 +17,9 @@ const ACT_COLOR = {
   upload: '#0891b2', settings: '#7c3aed', password: '#b45309', import: '#1f86e8', answer: '#0d9488', profile: '#7c3aed', submit: '#ea580c',
   maintenance: '#b45309', force_logout: '#b91c1c', suspend: '#b91c1c', unsuspend: '#16a34a', export: '#475569',
 };
-const TYPES = { super: 'ซูเปอร์แอดมิน', admin: 'แอดมิน', member: 'สมาชิกพรรค', public: 'ผู้เข้าชมทั่วไป', unknown: 'ไม่ทราบบัญชี' };
+const TYPES = { system: 'ระบบอัตโนมัติ', super: 'ซูเปอร์แอดมิน', admin: 'แอดมิน', member: 'สมาชิกพรรค', public: 'ผู้เข้าชมทั่วไป', unknown: 'ไม่ทราบบัญชี' };
 const TYPE_STYLE = {
-  super: { background: '#1e1b4b', color: '#fff' }, admin: { background: '#0b3477', color: '#fff' }, member: { background: '#e3f0ff', color: '#0b3477' },
+  system: { background: '#fef3c7', color: '#92400e' }, super: { background: '#1e1b4b', color: '#fff' }, admin: { background: '#0b3477', color: '#fff' }, member: { background: '#e3f0ff', color: '#0b3477' },
   public: { background: '#fff3d6', color: '#8a5a00' }, unknown: { background: '#fee2e2', color: '#991b1b' },
 };
 const COLS = {
