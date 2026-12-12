@@ -640,10 +640,10 @@ button.sa-line:hover { color: var(--sky-500); }
 
 /* ===== ปิดเว็บชั่วคราว ===== */
 html:has(.mt-overlay), html:has(.mt-overlay) body { overflow: hidden; }
-.mt-behind { pointer-events: none; user-select: none; filter: blur(3px) saturate(.8); }
+.mt-behind { visibility: hidden; pointer-events: none; user-select: none; }
 .mt-overlay { position: fixed; inset: 0; z-index: 1000; overflow-y: auto; overscroll-behavior: contain; padding: 32px 16px; display: grid; place-items: start center;
-  background: rgba(7, 31, 76, .55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.mt-card { width: min(720px, 100%); margin: auto; background: #fff; border-radius: 28px; padding: 28px; box-shadow: 0 30px 80px rgba(7,31,76,.35), inset 0 1px 0 #fff; border: 1px solid rgba(255,255,255,.8); }
+  background: #dff1fd url('/maintenance-bg.webp') center / cover no-repeat; }
+.mt-card { width: min(720px, 100%); margin: auto; background: #fff; border-radius: 28px; padding: 28px; box-shadow: 0 24px 60px rgba(11,52,119,.18), inset 0 1px 0 #fff; border: 1px solid rgba(255,255,255,.9); }
 .mt-head { display: flex; gap: 16px; align-items: center; }
 .mt-logo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 3px var(--sky-100); flex: none; }
 .mt-badge { display: inline-block; background: #fee2e2; color: #b91c1c; border-radius: 999px; padding: 0 12px; font-size: 17px; }
@@ -653,7 +653,7 @@ html:has(.mt-overlay), html:has(.mt-overlay) body { overflow: hidden; }
 .mt-imgs { margin-top: 18px; display: grid; gap: 14px; }
 .mt-imgs img { width: 100%; height: auto; border-radius: 18px; display: block; background: var(--sky-50); }
 @media (max-width: 600px) { .mt-card { padding: 20px; border-radius: 22px; } .mt-title { font-size: 28px; } .mt-logo { width: 56px; height: 56px; } .mt-overlay { padding: 16px 12px; } }
-.mt-preview { border-radius: 22px; padding: 22px; background: rgba(7, 31, 76, .55); }
+.mt-preview { border-radius: 22px; padding: 22px; background: #dff1fd url('/maintenance-bg.webp') center / cover no-repeat; }
 .mt-status { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-left: 6px solid #16a34a; }
 .mt-status.is-on { border-left-color: #dc2626; background: #fff7f7; }
 .mt-sched { display: grid; gap: 8px; }
