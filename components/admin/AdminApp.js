@@ -14,6 +14,7 @@ import Market from './Market';
 import QRTool from './QRTool';
 import System from './System';
 import MaintenanceEditor from '../MaintenanceEditor';
+import MourningEditor from './MourningEditor';
 import { ISSUE_STATUS, thDateTime } from '@/lib/constants';
 
 const TABS = [
@@ -28,6 +29,7 @@ const TABS = [
   ['market', 'ตลาดนัด', 'shop'],
   ['qr', 'QR Code', 'qr'],
   ['maintenance', 'ปิดเว็บชั่วคราว', 'alert'],
+  ['mourning', 'โหมดไว้อาลัย', 'heart'],
   ['system', 'ระบบ & รหัสผ่าน', 'lock'],
 ];
 
@@ -116,6 +118,7 @@ export default function AdminApp({ logo, name }) {
         {tab === 'qr' ? <QRTool /> : null}
         {tab === 'system' ? <System /> : null}
         {tab === 'maintenance' ? <MaintenanceEditor endpoint="/api/admin/maintenance" /> : null}
+        {tab === 'mourning' ? <MourningEditor /> : null}
       </main>
       <Toaster />
     </div>

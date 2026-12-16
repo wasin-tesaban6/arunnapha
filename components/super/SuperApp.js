@@ -10,12 +10,12 @@ const ACTIONS = {
   login: 'เข้าสู่ระบบ', login_fail: 'เข้าสู่ระบบไม่สำเร็จ', logout: 'ออกจากระบบ', open: 'เปิดหน้าจัดการ',
   create: 'เพิ่มข้อมูล', update: 'แก้ไขข้อมูล', delete: 'ลบข้อมูล', upload: 'อัปโหลดไฟล์', settings: 'แก้ไขตั้งค่าเว็บไซต์',
   password: 'เปลี่ยนรหัสผ่าน', import: 'นำเข้าสมาชิก (CSV)', answer: 'ตอบคำถาม', profile: 'แก้ไขโปรไฟล์', submit: 'ส่งฟอร์ม',
-  maintenance: 'ปิด/เปิดเว็บชั่วคราว', force_logout: 'บังคับออกจากระบบ', suspend: 'ระงับบัญชี', unsuspend: 'ยกเลิกการระงับบัญชี', export: 'ดาวน์โหลดประวัติ',
+  maintenance: 'ปิด/เปิดเว็บชั่วคราว', mourning: 'โหมดไว้อาลัย', force_logout: 'บังคับออกจากระบบ', suspend: 'ระงับบัญชี', unsuspend: 'ยกเลิกการระงับบัญชี', export: 'ดาวน์โหลดประวัติ',
 };
 const ACT_COLOR = {
   login: '#16a34a', open: '#0ea5e9', logout: '#64748b', login_fail: '#dc2626', create: '#1f86e8', update: '#7c3aed', delete: '#dc2626',
   upload: '#0891b2', settings: '#7c3aed', password: '#b45309', import: '#1f86e8', answer: '#0d9488', profile: '#7c3aed', submit: '#ea580c',
-  maintenance: '#b45309', force_logout: '#b91c1c', suspend: '#b91c1c', unsuspend: '#16a34a', export: '#475569',
+  maintenance: '#b45309', mourning: '#111111', force_logout: '#b91c1c', suspend: '#b91c1c', unsuspend: '#16a34a', export: '#475569',
 };
 const TYPES = { system: 'ระบบอัตโนมัติ', super: 'ซูเปอร์แอดมิน', admin: 'แอดมิน', member: 'สมาชิกพรรค', public: 'ผู้เข้าชมทั่วไป', unknown: 'ไม่ทราบบัญชี' };
 const TYPE_STYLE = {
