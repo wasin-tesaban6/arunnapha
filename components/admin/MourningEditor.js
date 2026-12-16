@@ -30,7 +30,7 @@ export default function MourningEditor() {
       <div className="top">
         <div>
           <h2 style={{ margin: 0 }}>โหมดไว้อาลัย</h2>
-          <div className="muted">ปรับหน้าเว็บเป็นสีขาวดำ ติดริบบิ้นสีดำมุมซ้ายบน และแสดงป๊อปอัปภาพเพื่อน้อมส่งเสด็จสู่สวรรคาลัย — มีผลกับหน้าเว็บสาธารณะทุกหน้า</div>
+          <div className="muted">ลดสีหน้าเว็บลง ติดริบบิ้นสีดำมุมซ้ายบน และแสดงป๊อปอัปภาพเพื่อน้อมส่งเสด็จสู่สวรรคาลัย — มีผลกับหน้าเว็บสาธารณะทุกหน้า</div>
         </div>
       </div>
 
@@ -48,7 +48,13 @@ export default function MourningEditor() {
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 16, alignItems: 'start' }}>
         <div className="card pad form">
           <h3 style={{ margin: 0 }}>ตั้งค่า</h3>
-          <label className="row" style={{ gap: 10 }}><input type="checkbox" checked={m.grayscale} onChange={set('grayscale')} /> ปรับสีทั้งหน้าเว็บเป็นขาวดำ</label>
+          <label className="row" style={{ gap: 10 }}><input type="checkbox" checked={m.grayscale} onChange={set('grayscale')} /> ลดสีหน้าเว็บลง (ดรอปสี)</label>
+          {m.grayscale ? (
+            <label className="f">ระดับการลดสี: <b>{m.level ?? 60}%</b> <span className="hint">ยิ่งมากสียิ่งจาง · 100% = ขาวดำ</span>
+              <input type="range" min={10} max={100} step={5} value={m.level ?? 60} onChange={(e) => setM((p) => ({ ...p, level: Number(e.target.value) }))} />
+              <div className="mourn-swatch" style={{ filter: `grayscale(${(m.level ?? 60) / 100})` }}><span style={{ background: '#1f86e8' }} /><span style={{ background: '#f7b538' }} /><span style={{ background: '#16a34a' }} /><span style={{ background: '#dc2626' }} /><span className="xs muted">ตัวอย่างสีหลังลด</span></div>
+            </label>
+          ) : null}
           <label className="row" style={{ gap: 10 }}><input type="checkbox" checked={m.ribbon} onChange={set('ribbon')} /> แสดงริบบิ้นสีดำมุมซ้ายบน</label>
           <label className="row" style={{ gap: 10 }}><input type="checkbox" checked={m.popup} onChange={set('popup')} /> แสดงป๊อปอัปเมื่อเข้าเว็บ (1 ครั้งต่อการเข้าเว็บ)</label>
           <div className="f">รูปภาพในป๊อปอัป <span className="hint">แสดงกลางหน้าจอ เป็นสีตามรูปจริง</span>

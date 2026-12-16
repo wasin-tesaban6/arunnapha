@@ -665,15 +665,14 @@ html:has(.mt-overlay), html:has(.mt-overlay) body { overflow: hidden; }
 @media (max-width: 700px) { .mt-add { grid-template-columns: 1fr; } }
 
 /* ===== โหมดไว้อาลัย ===== */
-html:has(.mourn-gray:not(.paused)) { filter: grayscale(1); }
-.mourn-ribbon { position: fixed; top: 0; left: 4px; width: 54px; height: auto; z-index: 1200; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
-@media (max-width: 600px) { .mourn-ribbon { width: 32px; left: 2px; } }
+.mourn-ribbon { position: fixed; top: 0; left: 0; width: 150px; height: 150px; z-index: 1200; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
+@media (max-width: 600px) { .mourn-ribbon { width: 96px; height: 96px; } }
 /* ไม่ให้ริบบิ้นทับโลโก้ในแถบเมนูเมื่อจอไม่กว้างพอ */
-@media (max-width: 1340px) { html:has(.mourn-ribbon) .lg .header .container { padding-left: 52px; } }
-@media (max-width: 600px) { html:has(.mourn-ribbon) .lg .header .container { padding-left: 30px; } }
+@media (max-width: 1340px) { html:has(.mourn-ribbon) .lg .header .container { padding-left: 64px; } }
+@media (max-width: 600px) { html:has(.mourn-ribbon) .lg .header .container { padding-left: 42px; } }
 html:has(.mourn-pop), html:has(.mourn-pop) body { overflow: hidden; }
 .mourn-pop { position: fixed; inset: 0; z-index: 1300; display: grid; place-items: center; padding: 20px; overflow-y: auto;
-  background: rgba(0, 0, 0, .82); -webkit-backdrop-filter: grayscale(1); backdrop-filter: grayscale(1); animation: mourn-in .35s ease-out; }
+  background: rgba(0, 0, 0, .82); animation: mourn-in .35s ease-out; }
 .mourn-box { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: min(760px, 100%); max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
 .mourn-img { display: block; flex: 0 1 auto; min-height: 0; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
 .mourn-msg, .mourn-btn { flex: none; }
@@ -685,4 +684,6 @@ html:has(.mourn-pop), html:has(.mourn-pop) body { overflow: hidden; }
 .mourn-preview { position: relative; border-radius: 18px; padding: 40px 20px 24px; background: #151515; display: grid; place-items: center; }
 .mourn-preview .mourn-msg { font-size: 18px; }
 .mourn-preview .mourn-btn { font-size: 17px; cursor: default; }
-.mourn-preview-ribbon { position: absolute; top: 0; left: 8px; width: 40px; filter: drop-shadow(0 0 1px rgba(255,255,255,.6)); }
+.mourn-preview-ribbon { position: absolute; top: 0; left: 0; width: 110px; height: 110px; border-top-left-radius: 18px; }
+.mourn-swatch { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.mourn-swatch span:not(.xs) { width: 34px; height: 22px; border-radius: 6px; }
