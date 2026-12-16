@@ -55,7 +55,7 @@ export default function MourningEditor() {
               <div className="mourn-swatch" style={{ filter: `grayscale(${(m.level ?? 60) / 100})` }}><span style={{ background: '#1f86e8' }} /><span style={{ background: '#f7b538' }} /><span style={{ background: '#16a34a' }} /><span style={{ background: '#dc2626' }} /><span className="xs muted">ตัวอย่างสีหลังลด</span></div>
             </label>
           ) : null}
-          <label className="row" style={{ gap: 10 }}><input type="checkbox" checked={m.ribbon} onChange={set('ribbon')} /> แสดงริบบิ้นสีดำมุมซ้ายบน</label>
+          <label className="row" style={{ gap: 10 }}><input type="checkbox" checked={m.ribbon} onChange={set('ribbon')} /> แสดงริบบิ้นไว้อาลัยมุมซ้ายบน</label>
           <label className="row" style={{ gap: 10 }}><input type="checkbox" checked={m.popup} onChange={set('popup')} /> แสดงป๊อปอัปเมื่อเข้าเว็บ (1 ครั้งต่อการเข้าเว็บ)</label>
           <div className="f">รูปภาพในป๊อปอัป <span className="hint">แสดงกลางหน้าจอ เป็นสีตามรูปจริง</span>
             <ImageUpload folder="hero" size={1600} wide value={m.image} onChange={(v) => setM((p) => ({ ...p, image: v }))} label="อัปโหลดรูป" />
